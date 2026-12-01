@@ -6,7 +6,7 @@ from __future__ import annotations
 
 import asyncio
 import base64
-from collections import OrderedDict
+from collections import OrderedDict, deque
 import hashlib
 import hmac
 from html import escape
@@ -26,6 +26,7 @@ ROLES = {"team", "collaborator", "paper"}
 ITERATIONS = 600_000
 MAX_CONFIG = 1024 * 1024
 COOKIE = "dpv_access"
+GLOBAL_ATTEMPTS_PER_MINUTE = 60
 
 
 def password_hash(password, salt=None):
@@ -184,6 +185,7 @@ class AccessGate:
         self.root = Path(share_root).resolve() if share_root else None
         self.secure, self.ttl = secure, max(60, min(int(session_seconds), 86400))
         self.attempts = OrderedDict()
+        self.recent = deque()  # times of every password check on this instance, across all access IDs
         self.hash_slots = asyncio.Semaphore(4)
 
     async def config(self):
@@ -239,6 +241,13 @@ class AccessGate:
             self.attempts.popitem(last=False)
         if count >= 10:
             return self.login_page(config, "Too many attempts. Try again in a minute.", 429)
+        # Cycling through made-up access IDs gets past the per-ID limit, and each check costs a full password hash:
+        # cap checks per instance so the hashing cannot be used to exhaust the CPU.
+        while self.recent and now - self.recent[0] >= 60:
+            self.recent.popleft()
+        if len(self.recent) >= GLOBAL_ATTEMPTS_PER_MINUTE:
+            return self.login_page(config, "Too many sign-in attempts right now. Try again in a minute.", 429)
+        self.recent.append(now)
         row = config["credentials"].get(identifier)
         # Unknown IDs get the same password-hash workload and generic response.
         encoded = row["password_hash"] if row else next(iter(config["credentials"].values()))["password_hash"]

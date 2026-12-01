@@ -125,6 +125,17 @@ def test_incorrect_password_is_rejected_and_attempts_are_throttled(setup):
         assert status == (401 if index < 10 else 429)
 
 
+def test_password_checks_are_capped_across_access_ids(setup, monkeypatch):
+    gate = setup[0]
+    monkeypatch.setattr(access, "GLOBAL_ATTEMPTS_PER_MINUTE", 3)
+    for index in range(4):  # a new made-up ID each time, so the per-ID limit never applies
+        _, _, body = http(gate, "/access/login")
+        csrf = re.search(b"name=csrf value='([^']+)'", body)[1].decode()
+        status, _, _ = http(gate, "/access/login", method="POST", cookies="dpv_login=" + csrf,
+                            body=urlencode({"identifier": f"guess{index}", "password": "incorrect", "csrf": csrf}).encode())
+        assert status == (401 if index < 3 else 429)
+
+
 def test_team_reaches_shiny_but_collaborator_and_paper_do_not(setup):
     gate, config, _, _, calls = setup
     assert http(gate, cookies=cookie(config, "team"))[2] == b"team dashboard"
