@@ -5,6 +5,7 @@
     uv run --with-requirements requirements.txt --with openpyxl python scripts/review_sample.py split --name models-n25 \
         --reviewers Kris Max Kevin [--due "Dec 2"]
     uv run --with-requirements requirements.txt --with openpyxl python scripts/review_sample.py score --name models-n25
+    uv run --with-requirements requirements.txt --with openpyxl python scripts/review_sample.py graphs --name models-n25
 
 sample writes outputs/review/<name>/:
   placement.xlsx    reviewer 1: is every <term> a <parent>?
@@ -16,9 +17,13 @@ reviewer-<name>.xlsx, with a Start here sheet and one sheet per check, plus assi
 Items are drawn at random from each run's final ontology (the same number per run, reproducible from --seed) and
 shuffled across runs; workbooks show no run, model or IRI. score reads the returned workbooks and writes scores.csv:
 per check and model (and per origin), the share judged correct with a 95% Wilson interval.
+graphs (also run by sample) writes scripts/review_graphs/<name>.json.gz: each sampled run's class hierarchy and
+relations, so review_app.py can show every card's term in its domain graph. Graphs are named g1, g2, ... and carry the
+domain only, never the run or model; commit the file so reviewers get it with the app.
 """
 import argparse
 import csv
+import gzip
 import json
 import math
 import random
@@ -34,7 +39,7 @@ from openpyxl.worksheet.datavalidation import DataValidation
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from src.config import OUTPUTS  # noqa: E402
-from src.tools import ontostore  # noqa: E402
+from src.tools import ontostore, upper  # noqa: E402
 
 CHECKS = {
     "placement": {
@@ -267,6 +272,69 @@ def sample(args):
         w.writeheader()
         w.writerows(key)
     print(f"key: {out / 'key.csv'} (do not share with reviewers)")
+    graphs(args)
+
+
+GRAPHS = Path(__file__).resolve().parent / "review_graphs"
+DOMAIN_NAMES = {"tea": "techno-economic analysis", "reliability": "reliability and durability", "si-topcon": "Si-TOPCon",
+                "si-perc": "Si-PERC"}
+
+
+def domain_graph(run_id):
+    """One run's ontology as the review app draws it: nodes {id: {l: label, d: definition, p: [parent], s: source}}
+    (corpus classes by concept id, external parents by IRI, followed up to BFO) and rel {id: [[relation, id], ...]}."""
+    classes = json.loads((OUTPUTS / run_id / "ontology" / "enriched.json").read_text(encoding="utf-8"))
+    every = {c["id"]: c for c in classes}
+    live = {c["id"]: c for c in classes if not c.get("excluded")}
+    nodes, rel, todo = {}, {}, []
+    for c in live.values():
+        parent = c.get("parent")
+        nodes[c["id"]] = {"l": c["label"], "d": short(definition(c), 300), "p": [parent] if parent else []}
+        if parent and parent not in live:
+            todo.append(parent)
+        links, seen = [], set()
+        for r in sorted(c.get("restrictions", []), key=lambda r: not str(r.get("p", "")).startswith("local:")):
+            p = str(r.get("p", ""))
+            name = (r.get("phrase") or (p.split(":", 1)[1] if p.startswith("local:") else upper.describe(p).get("label"))
+                    or p.rsplit("/", 1)[-1]).replace("_", " ")
+            if r.get("o") in live and (r["o"], name) not in seen and len(links) < 15:
+                seen.add((r["o"], name))
+                links.append([name, r["o"]])
+        if links:
+            rel[c["id"]] = links
+    while todo:  # external parents (and excluded corpus classes still named as a parent), up to BFO
+        ref = todo.pop()
+        if ref in nodes:
+            continue
+        if ref in every:
+            c = every[ref]
+            nodes[ref] = {"l": c["label"], "d": short(definition(c), 300), "p": [c["parent"]] if c.get("parent") else [],
+                          "s": "left out of the ontology"}
+        else:
+            t = upper.describe(ref) or {}
+            nodes[ref] = {"l": t.get("label") or ref.rstrip("/#").rsplit("/", 1)[-1].rsplit("#", 1)[-1],
+                          "d": short(t.get("definition", ""), 300), "p": [p for p in t.get("parents", []) if p != ref][:1],
+                          "s": t.get("source") or t.get("ontology") or "external"}
+        todo += [p for p in nodes[ref]["p"] if p not in nodes]
+    return {"nodes": nodes, "rel": rel}
+
+
+def graphs(args):
+    """Domain graphs for the review app: one per sampled run, and which graph and class each item shows."""
+    out = OUTPUTS / "review" / args.name
+    key = list(csv.DictReader(open(out / "key.csv", encoding="utf-8")))
+    runs = sorted({r["run_id"] for r in key})
+    ids = {run: f"g{i}" for i, run in enumerate(runs, 1)}
+    data = {"review": args.name, "graphs": {}, "items": {r["item"]: [ids[r["run_id"]], r["class_id"]] for r in key}}
+    for run in runs:
+        domain = next(r["domain"] for r in key if r["run_id"] == run)
+        data["graphs"][ids[run]] = {"domain": DOMAIN_NAMES.get(domain, domain), **domain_graph(run)}
+        print(f"{ids[run]}: {domain}, {len(data['graphs'][ids[run]]['nodes'])} nodes")
+    GRAPHS.mkdir(exist_ok=True)
+    path = GRAPHS / f"{args.name}.json.gz"
+    with gzip.GzipFile(path, "wb", mtime=0) as f:  # mtime 0: the same graphs give the same bytes
+        f.write(json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
+    print(f"graphs: {path} ({path.stat().st_size / 1e6:.1f} MB); commit it so reviewers get it with review_app.py")
 
 
 SHEETS = {"placement": "1 Placement", "definitions": "2 Definitions", "relations": "3 Relations"}
@@ -458,8 +526,10 @@ def main():
     d.add_argument("--force", action="store_true")
     c = sub.add_parser("score")
     c.add_argument("--name", required=True)
+    g = sub.add_parser("graphs")
+    g.add_argument("--name", required=True)
     args = ap.parse_args()
-    {"sample": sample, "split": split, "score": score}[args.cmd](args)
+    {"sample": sample, "split": split, "score": score, "graphs": graphs}[args.cmd](args)
 
 
 if __name__ == "__main__":
