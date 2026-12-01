@@ -233,7 +233,10 @@ cd knowledge_workflow
 uv run scripts/review_app.py review/reviewer-<name>.xlsx
 ```
 
-The app shows one item per card and saves every answer into the workbook; rerun it to continue. To return it:
+The app shows one item per card and saves every answer into the workbook; rerun it to continue. Below each card, a
+graph shows where the term sits in its domain ontology: its parents up to BFO, its siblings, its children and its
+relations. Click any term to move through the graph, or find one by name. If you cloned before 1 December, run
+`git pull` first to get the graphs. To return the workbook:
 
 ```powershell
 git commit -am "<name> review"
