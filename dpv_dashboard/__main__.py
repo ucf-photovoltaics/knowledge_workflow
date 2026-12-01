@@ -18,6 +18,11 @@ def main():
     args = parser.parse_args()
     if args.viewer:
         os.environ["DPV_VIEWER"] = "1"
+    # A listener on this computer only needs no login unless an access configuration is given; any other host must
+    # have one (dpv_dashboard.access.protect, which also refuses the bypass on Cloud Run).
+    if args.host in ("127.0.0.1", "localhost", "::1") and not os.environ.get("DPV_ACCESS_CONFIG"):
+        os.environ.setdefault("DPV_ACCESS_DEV_BYPASS", "1")
+        print("Local only, no login (set DPV_ACCESS_CONFIG to use access tiers here too)", flush=True)
     temporary = DATA / "tmp"
     temporary.mkdir(parents=True, exist_ok=True)
     os.environ["TEMP"] = os.environ["TMP"] = str(temporary)

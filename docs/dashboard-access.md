@@ -193,7 +193,8 @@ $env:DPV_ACCESS_INSECURE_LOCAL = '1' # only for localhost HTTP
 .\start-dashboard.ps1
 ```
 
-Explicit local development bypass is available with `DPV_ACCESS_DEV_BYPASS=1`.
+Without `DPV_ACCESS_CONFIG`, `start-dashboard.ps1` and `python -m dpv_dashboard` on the default 127.0.0.1 listener
+start with no login (they set `DPV_ACCESS_DEV_BYPASS=1`); any other `--host` still requires the configuration.
 Both bypass and insecure cookies are refused when Cloud Run's `K_SERVICE` is set;
 publication services refuse bypass too. Do not use bypass on a network listener.
 
