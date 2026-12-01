@@ -33,6 +33,10 @@ RESPONSE_EXAMPLES = {
 }
 
 
+RETRY_NOTE = ("\n\nYour previous reply could not be read as a single JSON object. Reply again with only the JSON "
+              "object, with no other text before or after it.")
+
+
 def parse_json(text: str):
     text = re.sub(r"<think>.*?</think>", "", text, flags=re.S)  # local reasoning models
     text = re.sub(r"\\ud[89a-f][0-9a-f]{2}", "", text, flags=re.I)  # escaped lone surrogates -> not valid UTF-8
@@ -288,7 +292,9 @@ class Agent:
                 pass  # corrupt or obsolete cache: obtain a fresh response
         for attempt in range(2):
             log(f"  {label or item}: {self.model}{' (retry: previous reply was not JSON)' if attempt else ''} ...", end="")
-            text, usage = llm.chat(system, user, self.model, profile=self.profile)
+            # A retry says what went wrong: with greedy decoding (LLM_TEMPERATURE=0) the same request would usually
+            # return the same unreadable reply. A successful retry is cached under the original request.
+            text, usage = llm.chat(system, user + (RETRY_NOTE if attempt else ""), self.model, profile=self.profile)
             data = parse_json(text)
             if not isinstance(data, dict):
                 data = None

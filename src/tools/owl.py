@@ -12,7 +12,7 @@ from rdflib.namespace import DCTERMS, OWL, RDF, RDFS, SKOS, XSD
 
 import re
 
-from src.config import ONTOLOGY_IRI, ONTOLOGY_TITLE
+from src.config import LEGACY_ONTOLOGY_IRIS, ONTOLOGY_IRI, ONTOLOGY_TITLE
 from src.tools import lexical, upper
 
 OBO = "http://purl.obolibrary.org/obo/"
@@ -70,6 +70,11 @@ BUILTIN = {str(RDF.type), str(RDFS.label), str(RDFS.comment), str(RDFS.subClassO
 def base() -> str:
     b = ONTOLOGY_IRI
     return b if b.endswith(("/", "#")) else b + "/"
+
+
+def is_local(iri) -> bool:
+    """A term this pipeline minted: under the current base or a base used by earlier runs (LEGACY_ONTOLOGY_IRIS)."""
+    return str(iri).startswith((base(), *LEGACY_ONTOLOGY_IRIS))
 
 
 def lineage(cid: str, by_id: dict) -> list[str]:
@@ -159,8 +164,8 @@ def build(classes: list[dict], properties: dict, mappings: list[dict], papers: l
     g.add((onto, DCTERMS.title, Literal(f"{ONTOLOGY_TITLE}: {domain}", lang="en")))
     g.add((onto, DCTERMS.created, Literal(datetime.now(timezone.utc).isoformat(timespec="seconds"), datatype=XSD.dateTime)))
     g.add((onto, DCTERMS.description, Literal(
-        "Draft BFO/CCO-aligned ontology generated from a literature corpus by an LLM-assisted pipeline; "
-        "intended as a starting point for domain-expert review.", lang="en")))
+        "OWL 2 ontology aligned to BFO/CCO, built from a literature corpus by the KWEAVE multi-step LLM pipeline; "
+        "each class keeps the paper evidence and data matched behind it.", lang="en")))
     source = {p["key"]: URIRef(f"https://doi.org/{p['doi']}") if p.get("doi") else Literal(f"zotero:{p['key']}")
               for p in papers}
     for s in source.values():
@@ -378,7 +383,7 @@ def validate(g: rdflib.Graph, text: str, extra: list[str] = ()) -> dict:
     classes = {s for s in g.subjects(RDF.type, OWL.Class) if isinstance(s, URIRef)}
     props = set(g.subjects(RDF.type, OWL.ObjectProperty))
     annots = set(g.subjects(RDF.type, OWL.AnnotationProperty))
-    local = {c for c in classes if str(c).startswith(base())}
+    local = {c for c in classes if is_local(c)}
 
     for s, o in g.subject_objects(RDFS.subClassOf):
         if isinstance(o, URIRef) and o not in classes:
@@ -426,7 +431,7 @@ def _ancestors(g, c) -> set:
 def metrics(g: rdflib.Graph, classes: list[dict], mappings: list[dict], properties: dict) -> dict:
     live = {c["id"]: c for c in classes if not c["excluded"]}
     all_classes = {s for s in g.subjects(RDF.type, OWL.Class) if isinstance(s, URIRef)}
-    local = {c for c in all_classes if str(c).startswith(base())}
+    local = {c for c in all_classes if is_local(c)}
     ext = all_classes - local
     obj_props = set(g.subjects(RDF.type, OWL.ObjectProperty))
     annots = set(g.subjects(RDF.type, OWL.AnnotationProperty))
@@ -453,9 +458,9 @@ def metrics(g: rdflib.Graph, classes: list[dict], mappings: list[dict], properti
         "imported_classes": {"BFO": sum(1 for c in ext if "/obo/BFO_" in str(c)),
                              "CCO": sum(1 for c in ext if str(c).startswith(CCO)),
                              "external": sum(1 for c in ext if "/obo/BFO_" not in str(c) and not str(c).startswith(CCO))},
-        "object_properties": {"local": sum(1 for p in obj_props if str(p).startswith(base())),
+        "object_properties": {"local": sum(1 for p in obj_props if is_local(p)),
                               **Counter(upper.describe(str(p)).get("source", "other").upper()
-                                        for p in obj_props if not str(p).startswith(base()))},
+                                        for p in obj_props if not is_local(p))},
         "causal_restrictions_by_source": dict(Counter(
             "LOCAL" if r["p"].startswith("local:") else upper.describe(r["p"]).get("source", "other").upper()
             for r in restrictions if r["kind"] == "causal")),

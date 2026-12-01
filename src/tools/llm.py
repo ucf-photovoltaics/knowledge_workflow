@@ -86,6 +86,9 @@ def _outage_safe(profile: dict, request):
     budget, waited = profile.get("outage_wait_s", 0), 0
     while True:
         try:
+            if budget:  # waiting out an outage still respects the run-wide request limit
+                with workers.slot():
+                    return request()
             return request()
         except (openai.APIConnectionError, openai.APITimeoutError, openai.InternalServerError) as e:
             if waited >= budget or isinstance(e, openai.InternalServerError) and _server_alive(profile):

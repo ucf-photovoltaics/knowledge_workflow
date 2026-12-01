@@ -14,6 +14,7 @@ Author: Brent Thompson <brent.thompson@ucf.edu>
 """
 import hashlib
 import json
+import os
 import re
 import shutil
 import sqlite3
@@ -131,8 +132,15 @@ def build():
     for name, spec in ONTOLOGY_SOURCES.items():
         src = _fetch(name, spec)
         data = src["path"].read_bytes()
+        digest = hashlib.sha256(data).hexdigest()
+        if spec.get("sha256") and digest != spec["sha256"] and os.getenv("KW_ALLOW_UNPINNED") != "1":
+            raise RuntimeError(
+                f"{name}: {src['path']} (sha256 {digest[:12]}) is not the pinned file (sha256 {spec['sha256'][:12]} in "
+                "ONTOLOGY_SOURCES). The upstream branch has changed since the store the published runs used. Copy the "
+                "pinned file into outputs/cache/ontologies from a machine that has it, or update the pin deliberately; "
+                "KW_ALLOW_UNPINNED=1 builds with the new file anyway.")
         sources[name] = {**src, "path": src["path"], "file": src["path"].name,
-                         "sha256": hashlib.sha256(data).hexdigest(), "format": _rdf_format(data)}
+                         "sha256": digest, "format": _rdf_format(data)}
     # Build beside the live store and swap it in at the end, so readers never see a half-built or missing store.
     staging = ONTOLOGY_STORE.with_name(ONTOLOGY_STORE.name + ".building")
     if staging.exists():

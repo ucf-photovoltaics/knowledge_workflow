@@ -1,0 +1,12 @@
+# w3id.org/kweave/ - persistent namespace of the KWEAVE ontologies (Knowledge Workflow, UCF photovoltaics lab)
+# Every IRI under a domain (the ontology, its version IRIs and its classes, e.g. /kweave/tea/class/...) resolves to
+# that domain's published ontology file; RDF clients get the format they ask for.
+Options +FollowSymLinks
+RewriteEngine on
+
+RewriteRule ^$ https://github.com/ucf-photovoltaics/knowledge_workflow [R=302,L]
+
+RewriteCond %{HTTP_ACCEPT} application/ld\+json
+RewriteRule ^([^/]+)(/.*)?$ https://ucf-photovoltaics.github.io/knowledge_workflow/ontologies/$1.jsonld [R=303,L]
+
+RewriteRule ^([^/]+)(/.*)?$ https://ucf-photovoltaics.github.io/knowledge_workflow/ontologies/$1.ttl [R=303,L]

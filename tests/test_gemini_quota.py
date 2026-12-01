@@ -12,7 +12,10 @@ from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-import httpx
+try:  # openai 3.x ships its HTTP types as httpx2; earlier releases use httpx
+    import httpx2 as httpx
+except ImportError:
+    import httpx
 import openai
 from src.tools import gemini_quota as g
 

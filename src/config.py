@@ -288,21 +288,25 @@ MATERIALS_PROJECT = {"enabled": True, "base_url": "https://api.materialsproject.
 # outputs/cache/ontologies and downloaded only when missing. "home" = IRI prefixes the ontology owns: a term
 # re-declared by another ontology (MDS-Onto re-declares CCO classes) is attributed to its home ontology.
 # "portal" = download the latest submission of that acronym from the MDS-Onto portal (MDS_API_KEY in .env).
+# "sha256" pins the file the published runs used (store built 2026-10-16): the URLs follow moving branches, so a build
+# from a newer upstream file stops instead of silently changing every placement candidate (KW_ALLOW_UNPINNED=1 overrides).
 _GH = "https://raw.githubusercontent.com"
 ONTOLOGY_SOURCES = {
     "BFO": {"url": f"{_GH}/CommonCoreOntology/CommonCoreOntologies/develop/src/cco-imports/bfo-core.ttl",
-            "file": "BFO.ttl", "home": ["http://purl.obolibrary.org/obo/BFO_"]},
+            "file": "BFO.ttl", "sha256": "128f5fe1dab7ee804a3037a836813e5953c846eeeefee883a47d5db0b37a106b",
+            "home": ["http://purl.obolibrary.org/obo/BFO_"]},
     "CCO": {"url": f"{_GH}/CommonCoreOntology/CommonCoreOntologies/develop/src/cco-iris/CommonCoreOntologiesMerged.ttl",
-            "file": "CCO.ttl", "home": ["https://www.commoncoreontologies.org/"]},
-    "RO": {"url": f"{_GH}/oborel/obo-relations/master/ro.owl", "file": "RO.owl",
+            "file": "CCO.ttl", "sha256": "a9453382b25b40781c181d6ba44981f228abb76d90d548846713adba9baadb42",
+            "home": ["https://www.commoncoreontologies.org/"]},
+    "RO": {"url": f"{_GH}/oborel/obo-relations/master/ro.owl", "file": "RO.owl", "sha256": "9a3190d49564743aa00f0b0f2e2d9c5fc5673ac7bb3c369284bf490294d42f77",
            "home": ["http://purl.obolibrary.org/obo/RO_"]},
     "QUDT": {"url": f"{_GH}/qudt/qudt-public-repo/main/src/main/rdf/vocab/quantitykinds/VOCAB_QUDT-QUANTITY-KINDS-ALL.ttl",
-             "file": "QUDT.ttl", "home": ["http://qudt.org/vocab/quantitykind/"]},
+             "file": "QUDT.ttl", "sha256": "729dc6c4f429a808d4c5d6766f1be13a3dc1196fd95f5bdb417a19f251cbce8f", "home": ["http://qudt.org/vocab/quantitykind/"]},
     "QUDT-units": {"url": f"{_GH}/qudt/qudt-public-repo/main/src/main/rdf/vocab/unit/VOCAB_QUDT-UNITS-ALL.ttl",
-                   "file": "QUDT-units.ttl", "home": ["http://qudt.org/vocab/unit/"]},
-    "PMDCO": {"url": f"{_GH}/materialdigital/core-ontology/main/pmdco-full.ttl", "file": "PMDCO.ttl",
+                   "file": "QUDT-units.ttl", "sha256": "a7e7714e894b3d22887157aa264eb4f60139c08e529a9d249bdfec6b958a2f28", "home": ["http://qudt.org/vocab/unit/"]},
+    "PMDCO": {"url": f"{_GH}/materialdigital/core-ontology/main/pmdco-full.ttl", "file": "PMDCO.ttl", "sha256": "f0d33be18d5449d43779509f601b3d671c0b405946871c9721e0d289cdc790c9",
               "home": ["https://w3id.org/pmd/co/"]},
-    "IOF": {"url": f"{_GH}/iofoundry/ontology/master/core/Core.rdf", "file": "IOF.owl",
+    "IOF": {"url": f"{_GH}/iofoundry/ontology/master/core/Core.rdf", "file": "IOF.owl", "sha256": "7e44642681ded2b24a3a3d316df05144c3661e2ed594f31491ea61bfda8f9be8",
             "home": ["https://spec.industrialontologies.org/"]},
     "MDS-Onto": {"portal": "MDS-ONTO", "file": "MDS-Onto-{version}.ttl", "home": ["https://cwrusdle.bitbucket.io/mds/"]},
 }
@@ -372,7 +376,11 @@ LORA = {
 }
 
 # ---- Output ontology ----
-ONTOLOGY_IRI = "http://example.org/kw/"
+# Namespace of every IRI the pipeline mints (classes, properties, ontologies). w3id.org/kweave/ redirects to where the
+# ontologies are published (docs/w3id/). KW_ONTOLOGY_IRI overrides it for one job. Runs made before 2026-12-01 used
+# http://example.org/kw/; their terms are still recognised as local (LEGACY_ONTOLOGY_IRIS) when they are read back.
+ONTOLOGY_IRI = os.getenv("KW_ONTOLOGY_IRI") or "https://w3id.org/kweave/"
+LEGACY_ONTOLOGY_IRIS = ("http://example.org/kw/",)
 ONTOLOGY_TITLE = "PV Knowledge Workflow Ontology"
 WORKFLOW_REVISION = "2026-10-17-lineage-quality"
 WORKFLOW_REVISION_NOTE = ("Exact original-to-canonical concept lineage, original-label retention through enrichment, "

@@ -1,6 +1,6 @@
 # Knowledge Workflow
 
-Builds draft domain ontologies from curated photovoltaics literature and connects them. For each Zotero collection the pipeline extracts concepts and claims from every paper with verbatim evidence, joins them into a corpus vocabulary, places them under BFO/CCO, enriches and maps them, and exports an OWL ontology plus a literature layer that keeps every claim with its source. A final stage maps the domain ontologies of one run set to each other in a master ontology. The output is a starting point for domain-expert review, not a finished ontology.
+Builds complete OWL 2, BFO/CCO-aligned domain ontologies from curated scientific literature (photovoltaics by default) and connects them. For each Zotero collection the pipeline extracts concepts and claims from every paper with verbatim evidence, joins them into a corpus vocabulary, places them under BFO/CCO, enriches and maps them, and exports an OWL ontology plus a literature layer that keeps every claim with its source. A final stage maps the domain ontologies of one run set to each other in a master ontology. The output is a finished ontology mapped to the most common concepts across the corpus, with the data matched behind them, which the domain expert explores visually in the dashboard.
 
 ## KWEAVE paper (Semantic Web Journal)
 

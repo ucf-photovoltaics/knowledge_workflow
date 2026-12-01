@@ -59,9 +59,37 @@ def _now() -> str:
 
 def _git() -> str | None:
     try:
-        return subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip() or None
-    except OSError:
+        return subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True,
+                              timeout=30).stdout.strip() or None
+    except (OSError, subprocess.SubprocessError):
         return None
+
+
+PACKAGES = ("pymupdf", "openai", "anthropic", "rdflib", "pyoxigraph", "numpy", "pyzotero", "fastmcp", "OntoCheck")
+
+
+def _code_state() -> dict:
+    """The exact code a run used: commit, whether pipeline code differed from it, and a hash of that difference."""
+    def git(*args):
+        return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, timeout=30).stdout
+    commit = _git()
+    try:
+        if not commit:
+            raise OSError("not a git checkout")
+        paths = ("--", "src", "scripts", "requirements.txt", "pyproject.toml")
+        diff = git("diff", "HEAD", "--no-color", *paths)
+        untracked = git("ls-files", "--others", "--exclude-standard", *paths).splitlines()
+        state = {"commit": commit, "dirty": bool(diff or untracked), "untracked": untracked[:50],
+                 "diff_sha256": hashlib.sha256(diff.encode()).hexdigest() if diff else None}
+    except (OSError, subprocess.SubprocessError):
+        state = {"commit": commit, "dirty": None, "status": "git unavailable"}
+    versions = {}
+    for name in PACKAGES:
+        try:
+            versions[name] = metadata.version(name)
+        except metadata.PackageNotFoundError:
+            versions[name] = None
+    return {**state, "packages": versions}
 
 
 def _config() -> dict:
@@ -152,7 +180,8 @@ def _environment() -> dict:
                         "cpus_per_task": integer("SLURM_CPUS_PER_TASK"),
                         "memory_per_node_mb": integer("SLURM_MEM_PER_NODE"),
                         "memory_per_cpu_mb": integer("SLURM_MEM_PER_CPU")},
-              "sweep_id": os.getenv("KW_SWEEP_ID"), "serving": serving, "gpus": [], "gpu_count": None}
+              "sweep_id": os.getenv("KW_SWEEP_ID"), "serving": serving, "gpus": [], "gpu_count": None,
+              "code": _code_state()}  # per invocation, so a resumed run keeps each attempt's code in environment_history
     selector = os.getenv("KW_GPU_IDS") or os.getenv("SLURM_JOB_GPUS") or os.getenv("CUDA_VISIBLE_DEVICES")
     result["gpu_selector"] = selector
     if selector in ("-1", "NoDevFiles") or os.getenv("CUDA_VISIBLE_DEVICES") == "":
@@ -232,6 +261,14 @@ class Run:
             pass  # error.log and run.json already hold it
         log(f"stage {stage} failed: {error['error']} ({error['where']}); traceback in {self.dir / 'error.log'}")
 
+    def refresh_compute(self):
+        """Compute totals from the ledger into run.json, without marking any stage complete."""
+        by_agent = self.ledger.summary("agent")
+        total = {k: round(sum(s[k] for s in by_agent.values()), 6) for k in
+                 ("calls", "cache_hits", "input_tokens", "cached_tokens", "output_tokens", "latency_s", "cost_usd")}
+        self.manifest["compute"] = {"total": total, "by_agent": by_agent}
+        self.write("run.json", self.manifest)
+
     def record(self, stage: str, stats: dict, seconds: float):
         agent = reports.STAGE_AGENT[stage]
         if stage in ("ontology", "enrich", "interop"):
@@ -242,11 +279,8 @@ class Run:
                                           "llm_profile": config.AGENT_PROFILES.get(agent, config.LLM_PROFILE),
                                           "model": model_for(agent), "tier": config.tier(agent),
                                           "base_url": profile["base_url"]}
-        by_agent = self.ledger.summary("agent")
-        total = {k: round(sum(s[k] for s in by_agent.values()), 6) for k in
-                 ("calls", "cache_hits", "input_tokens", "cached_tokens", "output_tokens", "latency_s", "cost_usd")}
-        self.manifest["compute"] = {"total": total, "by_agent": by_agent}
-        self.write("run.json", self.manifest)
+        self.refresh_compute()
+        by_agent = self.manifest["compute"]["by_agent"]
         reports.write_csv(self.dir / "compute_per_agent.csv", [{"agent": a, **s} for a, s in by_agent.items()])
         if not self.manifest.get("scratch"):
             reports.upsert_eval(OUTPUTS / "eval_runs.csv", reports.eval_row(self.dir, self.manifest))
@@ -268,7 +302,7 @@ def select_papers(coll: dict, top_n: int | None, limit: int | None = None) -> tu
         c = found.get(citations.norm(p["doi"])) if p["doi"] else None
         p["citations"], p["citations_source"], p["citations_fetched"] = \
             (c["count"], c.get("source"), c["fetched"]) if c else (None, None, None)
-    ranked = sorted(items, key=lambda p: -1 if p["citations"] is None else -p["citations"])
+    ranked = sorted(items, key=lambda p: (p["citations"] is None, -(p["citations"] or 0)))  # stable: Zotero order on ties
     log(f"ranked by citations; getting PDFs for the top {target or 'all'}")
     chosen, no_pdf = [], []
     for p in ranked:
@@ -451,7 +485,7 @@ def interop(run: Run, args) -> dict:
     run.write("ontology/metrics.json", out["metrics"])
     quality = _quality(run.dir / "ontology.ttl", run.dir / "quality", args)
     _uncertain(run, "interop", agent.doubts)
-    run.record("interop", {}, 0)  # refresh compute totals before the report reads them
+    run.refresh_compute()  # totals for the report; the stage is recorded complete only after it returns
     reports.ontology_report(run.dir / "ontology_report.md", run.id, out["metrics"], out["validation"], classes,
                             run.manifest["compute"]["by_agent"], run.manifest)
     log(f"wrote ontology.jsonld, ontology.ttl and ontology_report.md ({out['metrics']['classes']} classes)")

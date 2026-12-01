@@ -3,6 +3,7 @@
 Author: Brent Thompson <brent.thompson@ucf.edu>
 """
 import unittest
+from unittest import mock
 
 from src.agents.ontology import CATEGORIES, OntologyAgent, answer_texts
 
@@ -25,7 +26,8 @@ class ParentAnswerTests(unittest.TestCase):
         self.assertEqual(answer_texts("k34: ethylene vinyl acetate (EVA) - an encapsulant")[0], "k34")
         self.assertNotIn("Sn", answer_texts("Sn-rich solder"))
 
-    def test_resolve(self):
+    @mock.patch("src.agents.ontology.ontostore.exact", return_value=[])  # no store term by that name; no built store needed
+    def test_resolve(self, _exact):
         r = self.a._resolve
         self.assertEqual(r("k1", "U:Material Artifact - def"), ("http://x/Artifact", "candidate"))
         self.assertEqual(r("k1", "UMaterial Artifact"), ("http://x/Artifact", "candidate"))

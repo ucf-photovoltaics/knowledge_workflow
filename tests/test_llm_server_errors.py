@@ -5,13 +5,18 @@ from types import SimpleNamespace
 import openai
 import pytest
 
+try:  # openai 3.x ships its HTTP types as httpx2; earlier releases use httpx
+    import httpx2 as httpx
+except ImportError:
+    import httpx
+
 from src.tools import llm
 
 PROFILE = {"provider": "openai", "base_url": "http://localhost:1/v1", "outage_wait_s": 900, "request": {}}
 
 
 def server_error():
-    response = SimpleNamespace(status_code=500, headers={}, request=SimpleNamespace(method="POST", url=PROFILE["base_url"]))
+    response = httpx.Response(500, request=httpx.Request("POST", PROFILE["base_url"]))
     return openai.InternalServerError("Internal server error", response=response, body=None)
 
 
@@ -49,7 +54,7 @@ CONTEXT = ("This model's maximum context length is 24576 tokens. However, you re
 
 
 def context_error():
-    response = SimpleNamespace(status_code=400, headers={}, request=SimpleNamespace(method="POST", url=PROFILE["base_url"]))
+    response = httpx.Response(400, request=httpx.Request("POST", PROFILE["base_url"]))
     return openai.BadRequestError(CONTEXT, response=response, body=None)
 
 

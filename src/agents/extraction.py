@@ -85,7 +85,10 @@ class ExtractionAgent(Agent):
         if cache.exists():
             self.ledger.log(self.name, paper["key"], self.model, Usage(), cache_hit=True)
             log("  reusing cached extraction (same text, prompt and model): 0 tokens")
-            return {**concept_quality.quarantine(json.loads(cache.read_text(encoding="utf-8"))), "cache_hit": True}
+            saved = concept_quality.quarantine(json.loads(cache.read_text(encoding="utf-8")))
+            if paper.get("sections"):  # deterministic, no model call: the current evidence check on the cached answer
+                saved["verification"] = _verify(saved, paper)
+            return {**saved, "cache_hit": True}
         before, failed_before, new_before = Counter(self.spent), Counter(self.failures), Counter(self.new_concepts)
         evidence_before = Counter(self.evidence)
         parts, raw_calls = [], []
@@ -334,19 +337,7 @@ class ExtractionAgent(Agent):
     @staticmethod
     def _finalize(x: dict, paper: dict) -> dict:
         x = concept_quality.quarantine(x)
-        words = _words(" ".join(s["text"] for s in paper["sections"]))
-        grams = set(zip(words, words[1:], words[2:]))
-        verification = {}
-        for kind in ("relations", "causal", "measurements"):
-            for r in x[kind]:
-                evidence = str(r.get("evidence", "") or "")
-                segments = re.split(r"\.\.\.|\u2026", evidence)  # quotes with omissions
-                tri = [t for seg in segments for ev in [_words(seg)] for t in zip(ev, ev[1:], ev[2:])]
-                r["verified"] = bool(tri) and sum(t in grams for t in tri) / len(tri) >= VERIFY_SHARE
-                r["evidence_status"] = ("unevidenced" if len(_words(evidence)) < EVIDENCE_WORDS else
-                                        "verified" if r["verified"] else "unverified")
-            verification[kind] = {"items": len(x[kind]), "verified": sum(r["verified"] for r in x[kind]),
-                                  "unevidenced": sum(r["evidence_status"] == "unevidenced" for r in x[kind])}
+        verification = _verify(x, paper)
         types = {c["id"]: c.get("type", "") for c in x["concepts"]}
         checks = {"measurements_on_non_property": sum(
             1 for m in x["measurements"] if types.get(m["concept"]) not in PROPERTY_TYPES),
@@ -368,6 +359,31 @@ class ExtractionAgent(Agent):
         return {"concepts": x["concepts"], "relations": x["relations"], "causal": x["causal"],
                 "measurements": x["measurements"], "figures": figures, "resolution": x.get("resolution", {}),
                 "unresolved_ends": x.get("unresolved_ends", []), "verification": verification, "checks": {**x.get("checks", {}), **checks}, "quality_review": x.get("quality_review", [])}
+
+
+def _verify(x: dict, paper: dict) -> dict:
+    """Mark each relation, causal claim and measurement verified when VERIFY_SHARE of its quote's word 3-grams occur in
+    what the model was shown: the title, section headings and text, and the full figure captions (captions are kept
+    out of the section text by the parser). Sets verified/evidence_status in place; returns the counts per kind."""
+    shown = [paper.get("title") or ""] + [f"{s['heading']} {s['text']}" for s in paper["sections"]] \
+        + [f.get("caption") or "" for f in paper.get("figures", [])]
+    grams = set()
+    for text in shown:  # per block, so no 3-gram spans two unrelated blocks
+        words = _words(text)
+        grams.update(zip(words, words[1:], words[2:]))
+    verification = {}
+    for kind in ("relations", "causal", "measurements"):
+        for r in x.get(kind, []):
+            evidence = str(r.get("evidence", "") or "")
+            segments = re.split(r"\.\.\.|\u2026", evidence)  # quotes with omissions
+            tri = [t for seg in segments for ev in [_words(seg)] for t in zip(ev, ev[1:], ev[2:])]
+            r["verified"] = bool(tri) and sum(t in grams for t in tri) / len(tri) >= VERIFY_SHARE
+            r["evidence_status"] = ("unevidenced" if len(_words(evidence)) < EVIDENCE_WORDS else
+                                    "verified" if r["verified"] else "unverified")
+        rows = x.get(kind, [])
+        verification[kind] = {"items": len(rows), "verified": sum(r["verified"] for r in rows),
+                              "unevidenced": sum(r["evidence_status"] == "unevidenced" for r in rows)}
+    return verification
 
 
 def _dedupe(rows: list[dict], keys: tuple) -> list[dict]:

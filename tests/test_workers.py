@@ -6,7 +6,10 @@ import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 
-import httpx
+try:  # openai 3.x ships its HTTP types as httpx2; earlier releases use httpx
+    import httpx2 as httpx
+except ImportError:
+    import httpx
 import openai
 import pytest
 
