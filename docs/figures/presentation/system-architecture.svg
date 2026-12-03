@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">An architecture for evidence-linked knowledge</title><desc id="desc">Sources feed a fixed workflow engine. Separate formal and literature products feed researcher views. Shared model services, ontology lookup and provenance support execution.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#9097a1"/></marker></defs>
+<rect width="1600" height="900" fill="white"/>
+<g font-family="Arial">
+<text x="64" y="49" font-family="Helvetica" font-size="18" fill="#bc901f" font-weight="700" text-anchor="start">UCF  /  KNOWLEDGE WORKFLOW</text>
+<text x="64" y="112" font-family="Helvetica" font-size="46" fill="#17191e" font-weight="700" text-anchor="start">An architecture for evidence-linked knowledge</text>
+<text x="64" y="153" font-family="Helvetica" font-size="23" fill="#58616d" font-weight="400" text-anchor="start">Scientific sources become structured knowledge that researchers can inspect.</text>
+<path d="M64 184 H1536" stroke="#d8dce2"/>
+<text x="64" y="239" font-family="Helvetica" font-size="17" fill="#58616d" font-weight="700" text-anchor="start">SOURCES</text>
+<rect x="64" y="263" width="260" height="358" rx="18" fill="white" stroke="#d8dce2" stroke-width="2"/>
+<text x="378" y="239" font-family="Helvetica" font-size="17" fill="#58616d" font-weight="700" text-anchor="start">WORKFLOW ENGINE</text>
+<rect x="378" y="263" width="420" height="358" rx="18" fill="#faf7ee" stroke="#bc901f" stroke-width="2"/>
+<text x="852" y="239" font-family="Helvetica" font-size="17" fill="#58616d" font-weight="700" text-anchor="start">KNOWLEDGE PRODUCTS</text>
+<rect x="852" y="263" width="310" height="358" rx="18" fill="white" stroke="#d8dce2" stroke-width="2"/>
+<text x="1216" y="239" font-family="Helvetica" font-size="17" fill="#58616d" font-weight="700" text-anchor="start">RESEARCHER</text>
+<rect x="1216" y="263" width="320" height="358" rx="18" fill="white" stroke="#d8dce2" stroke-width="2"/>
+<text x="86" y="315" font-family="Helvetica" font-size="22" fill="#17191e" font-weight="700" text-anchor="start">Literature</text>
+<text x="86" y="353" font-family="Helvetica" font-size="17" fill="#58616d" font-weight="400" text-anchor="start">Zotero + scientific PDFs</text>
+<text x="86" y="445" font-family="Helvetica" font-size="22" fill="#17191e" font-weight="700" text-anchor="start">Reference ontologies</text>
+<text x="86" y="483" font-family="Helvetica" font-size="17" fill="#58616d" font-weight="400" text-anchor="start">BFO / CCO + domain sources</text>
+<text x="405" y="310" font-family="Helvetica" font-size="28" fill="#17191e" font-weight="700" text-anchor="start">Fixed orchestration</text>
+<text x="405" y="365" font-family="Helvetica" font-size="25" fill="#17191e" font-weight="700" text-anchor="start">Extract + normalize</text>
+<text x="405" y="396" font-family="Helvetica" font-size="20" fill="#58616d" font-weight="400" text-anchor="start">Paper records and canonical concepts</text>
+<text x="405" y="449" font-family="Helvetica" font-size="25" fill="#17191e" font-weight="700" text-anchor="start">Place + enrich</text>
+<text x="405" y="480" font-family="Helvetica" font-size="20" fill="#58616d" font-weight="400" text-anchor="start">Class hierarchy and definitions</text>
+<text x="405" y="533" font-family="Helvetica" font-size="25" fill="#17191e" font-weight="700" text-anchor="start">Map + export</text>
+<text x="405" y="564" font-family="Helvetica" font-size="20" fill="#58616d" font-weight="400" text-anchor="start">External alignment and RDF layers</text>
+<text x="875" y="315" font-family="Helvetica" font-size="24" fill="#17191e" font-weight="700" text-anchor="start">Formal ontologies</text>
+<text x="875" y="350" font-family="Helvetica" font-size="17" fill="#58616d" font-weight="400" text-anchor="start">Domain OWL + master mappings</text>
+<text x="875" y="425" font-family="Helvetica" font-size="24" fill="#17191e" font-weight="700" text-anchor="start">Literature layer</text>
+<text x="875" y="460" font-family="Helvetica" font-size="17" fill="#58616d" font-weight="400" text-anchor="start">Claims, quotes and source links</text>
+<text x="875" y="535" font-family="Helvetica" font-size="24" fill="#17191e" font-weight="700" text-anchor="start">Assessment records</text>
+<text x="875" y="570" font-family="Helvetica" font-size="17" fill="#58616d" font-weight="400" text-anchor="start">Quality findings + run reports</text>
+<path d="M1265.0 338.0 L1336.25 309.5" fill="none" stroke="#b8bcc3" stroke-width="2"/>
+<path d="M1336.25 309.5 L1405.6 352.25" fill="none" stroke="#b8bcc3" stroke-width="2"/>
+<path d="M1265.0 338.0 L1307.75 406.4" fill="none" stroke="#b8bcc3" stroke-width="2"/>
+<path d="M1336.25 309.5 L1307.75 406.4" fill="none" stroke="#b8bcc3" stroke-width="2"/>
+<path d="M1405.6 352.25 L1390.4 416.85" fill="none" stroke="#b8bcc3" stroke-width="2"/>
+<path d="M1307.75 406.4 L1390.4 416.85" fill="none" stroke="#b8bcc3" stroke-width="2"/>
+<circle cx="1265.0" cy="338.0" r="10.45" fill="#17191e"/>
+<circle cx="1336.25" cy="309.5" r="10.45" fill="#bc901f"/>
+<circle cx="1405.6" cy="352.25" r="10.45" fill="#17191e"/>
+<circle cx="1307.75" cy="406.4" r="10.45" fill="#bc901f"/>
+<circle cx="1390.4" cy="416.85" r="10.45" fill="#17191e"/>
+<text x="1240" y="495" font-family="Helvetica" font-size="25" fill="#17191e" font-weight="700" text-anchor="start">Research dashboard</text>
+<text x="1240" y="538" font-family="Helvetica" font-size="21" fill="#58616d" font-weight="400" text-anchor="start">Search / graph / cited chat</text>
+<text x="1240" y="574" font-family="Helvetica" font-size="21" fill="#58616d" font-weight="400" text-anchor="start">Evidence and review views</text>
+<path d="M330 440 H370" fill="none" stroke="#9097a1" stroke-width="2"/>
+<polygon points="370.0,440.0 359.0,445.0 359.0,435.0" fill="#9097a1"/>
+<path d="M804 440 H844" fill="none" stroke="#9097a1" stroke-width="2"/>
+<polygon points="844.0,440.0 833.0,445.0 833.0,435.0" fill="#9097a1"/>
+<path d="M1168 440 H1208" fill="none" stroke="#9097a1" stroke-width="2"/>
+<polygon points="1208.0,440.0 1197.0,445.0 1197.0,435.0" fill="#9097a1"/>
+<rect x="378" y="671" width="784" height="91" rx="18" fill="#17191e" stroke="#17191e" stroke-width="2"/>
+<text x="410" y="709" font-family="Helvetica" font-size="16" fill="#e6c15e" font-weight="700" text-anchor="start">SHARED EXECUTION SUPPORT</text>
+<text x="410" y="744" font-family="Helvetica" font-size="23" fill="white" font-weight="400" text-anchor="start">Model services  /  ontology store  /  provenance + caches</text>
+<path d="M588 671 V630" fill="none" stroke="#9097a1" stroke-width="2" stroke-dasharray="8 7"/>
+<polygon points="588.0,630.0 593.0,641.0 583.0,641.0" fill="#9097a1"/>
+<path d="M64 812 H1536" fill="none" stroke="#d8dce2" stroke-width="2"/>
+<text x="64" y="851" font-family="Helvetica" font-size="20" fill="#58616d" font-weight="400" text-anchor="start">Formal ontology and literature evidence remain separate, connected products.</text>
+</g></svg>

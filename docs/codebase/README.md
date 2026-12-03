@@ -6,6 +6,10 @@ This documentation covers first-party pipeline, dashboard, scripts, tests and th
 notebook. Generated corpus/results, private settings, environments, third-party WebVOWL and imported
 ontology snapshots are not first-party source and do not receive Brent's authorship headers.
 
+![Implementation map for UCF Knowledge Workflow](../figures/architecture.svg)
+
+Use the [visual guide](../figures/README.md) for a quick orientation, then the source-linked references below.
+
 - [Architecture](../architecture.md): system boundaries and ownership.
 - [Module/callable reference](modules.md): file summaries, imports, function signatures, source lines and hashes.
 - [Agent execution guide](agent-guide.md): how to run new literature one step at a time.

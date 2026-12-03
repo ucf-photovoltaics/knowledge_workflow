@@ -1,0 +1,10 @@
+flowchart LR
+    N0["Acquire &amp; extract<br/>Zotero collections + PDFs<br/>Concepts, claims, measurements<br/>Paper records + quote status"]
+    style N0 fill:#ffffff,stroke:#167d9a,stroke-width:2px,color:#14283f
+    N1["Normalize &amp; place<br/>Canonical vocabulary + lineage<br/>BFO / CCO parent candidates<br/>Domain-scoped class identities"]
+    style N1 fill:#ffffff,stroke:#6554a4,stroke-width:2px,color:#14283f
+    N2["Enrich &amp; export<br/>Definitions + external mappings<br/>Formal OWL and literature RDF<br/>Separate layers + quality reports"]
+    style N2 fill:#ffffff,stroke:#a66512,stroke-width:2px,color:#14283f
+    N3["Connect &amp; explore<br/>Cross-domain formal integration<br/>Dashboard evidence navigation<br/>Reports + data-backed figures"]
+    style N3 fill:#ffffff,stroke:#18765c,stroke-width:2px,color:#14283f
+    N0 --> N1 --> N2 --> N3

@@ -1,0 +1,10 @@
+flowchart LR
+    N0["Paper-local record<br/>Identity: paper + original ID<br/>Original label + source quote<br/>Claim, measurement, figure IDs"]
+    style N0 fill:#ffffff,stroke:#167d9a,stroke-width:2px,color:#14283f
+    N1["Canonical concept<br/>Identity: canonical concept ID<br/>concept_lineage.json mappings<br/>Paper support + label sources"]
+    style N1 fill:#ffffff,stroke:#6554a4,stroke-width:2px,color:#14283f
+    N2["Formal class<br/>Identity: domain-scoped IRI<br/>Placement + enrichment records<br/>Some concepts are excluded"]
+    style N2 fill:#ffffff,stroke:#a66512,stroke-width:2px,color:#14283f
+    N3["Cross-domain mapping<br/>Identity: source run + class IRI<br/>Selected formal domain graphs<br/>Mapping decisions + bridge sets"]
+    style N3 fill:#ffffff,stroke:#18765c,stroke-width:2px,color:#14283f
+    N0 --> N1 --> N2 --> N3

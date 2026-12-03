@@ -1,5 +1,29 @@
 # Codebase architecture and maintenance guide
 
+![High-level UCF Knowledge Workflow architecture](figures/presentation/system-architecture.svg)
+
+[Slide-ready SVG, PNG and PDF downloads](figures/presentation/README.md#system-architecture).
+
+![System boundaries from entry points to saved artifacts](figures/architecture.svg)
+
+The overview groups implementation responsibilities; the diagram below makes the independent
+execution and monitoring routes explicit.
+
+```mermaid
+flowchart TD
+    CLI["CLI: src.run"] --> Agents["Pipeline agents and shared tools"]
+    UI["Dashboard pages"] --> Jobs["jobs.py: supervised process"]
+    Jobs --> Worker["worker.py: isolated project context"]
+    Worker --> Agents
+    Agents --> Runs["Saved run artifacts"]
+    Runs --> Monitor["Read-only saved-result views"]
+    Monitor --> UI
+    External["External CLI / Slurm runs"] --> Runs
+    Runs --> Figures["src.figures: reports and CSV-backed plots"]
+```
+
+Monitoring an external run does not give the dashboard process ownership.
+
 ## Entry points and ownership
 
 | Entry | Responsibility |

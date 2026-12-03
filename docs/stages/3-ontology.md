@@ -2,6 +2,21 @@
 
 Places each canonical concept under a CCO or BFO class from the ontology store (or a same-name MDS-Onto or PMDCO class), or under another corpus concept, and gives it a stable IRI. Agent: `src/agents/ontology.py`. Command: `python -m src.run ontology --run-id ID`. Needs the ontology store ([docs/ontology-store.md](../ontology-store.md)).
 
+## At a glance
+
+```mermaid
+flowchart LR
+    Input["Canonical concepts + ontology store"] --> Process["Retrieve parent candidates"]
+    Process --> Checks["Choose parents and check hierarchy"]
+    Checks --> Output["ontology/classes.json"]
+    style Input fill:#e9f5f8,stroke:#167d9a,color:#14283f
+    style Process fill:#f0edf8,stroke:#6554a4,color:#14283f
+    style Checks fill:#fff4df,stroke:#a66512,color:#14283f
+    style Output fill:#eaf5ef,stroke:#18765c,color:#14283f
+```
+
+Fallback placement and conflicts retain review flags. See the [workflow visual guide](../figures/README.md) for the wider context.
+
 ## Steps
 
 1. **Name matches** (deterministic). A concept whose label equals, after normalisation, any label of an MDS-Onto or PMDCO class (`ONTOLOGY_SEARCH["name_match_ontologies"]`, MDS-Onto first) is placed under that class alone. Its route to CCO/BFO is that ontology's own, read from the store; a match whose ancestors do not reach BFO is skipped and counted. Name-matched classes keep their parent through the later checks (no paper is-a or lexical-head move). `name_match_category_conflict` flags a match whose BFO category differs from the concept type's default.

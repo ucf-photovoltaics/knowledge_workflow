@@ -1,5 +1,21 @@
 # Reporting, compute and error records
 
+## At a glance
+
+```mermaid
+flowchart LR
+    Input["Saved run data and ledgers"] --> Process["Select compatible completed runs"]
+    Process --> Checks["Aggregate available metrics"]
+    Checks --> Output["Reports + figures + plotted CSVs"]
+    style Input fill:#e9f5f8,stroke:#167d9a,color:#14283f
+    style Process fill:#f0edf8,stroke:#6554a4,color:#14283f
+    style Checks fill:#fff4df,stroke:#a66512,color:#14283f
+    style Output fill:#eaf5ef,stroke:#18765c,color:#14283f
+```
+
+Reports retain failed attempts; missing measurements are not invented zeros. See the [workflow visual guide](../figures/README.md) for the wider context.
+
+
 Every stage writes what it did, what it cost and what it could not do. `tools/reports.py`, `tools/ledger.py`, `run.py`.
 
 ## Per run (`outputs/<run_id>/`)

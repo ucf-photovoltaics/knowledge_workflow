@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">From a reading collection to connected knowledge</title><desc id="desc">Conceptual workflow showing literature, evidence-linked concepts, domain ontologies and cross-domain knowledge. No measured results or real mappings are depicted.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#9097a1"/></marker></defs>
+<rect width="1600" height="900" fill="white"/>
+<g font-family="Arial">
+<text x="64" y="49" font-family="Helvetica" font-size="18" fill="#bc901f" font-weight="700" text-anchor="start">UCF  /  KNOWLEDGE WORKFLOW</text>
+<text x="64" y="112" font-family="Helvetica" font-size="46" fill="#17191e" font-weight="700" text-anchor="start">From a reading collection to connected knowledge</text>
+<text x="64" y="153" font-family="Helvetica" font-size="23" fill="#58616d" font-weight="400" text-anchor="start">One research workflow, four progressively richer representations.</text>
+<path d="M64 184 H1536" stroke="#d8dce2"/>
+<text x="64" y="246" font-family="Helvetica" font-size="24" fill="#bc901f" font-weight="700" text-anchor="start">01</text>
+<rect x="64" y="280" width="335" height="270" rx="18" fill="#faf7ee" stroke="#d8dce2" stroke-width="2"/>
+<text x="64" y="604" font-family="Helvetica" font-size="26" fill="#17191e" font-weight="700" text-anchor="start">Scientific papers</text>
+<text x="64" y="650" font-family="Helvetica" font-size="21" fill="#58616d" font-weight="400" text-anchor="start">Acquire and parse</text>
+<text x="64" y="684" font-family="Helvetica" font-size="21" fill="#58616d" font-weight="400" text-anchor="start">Retain quotes and figure links</text>
+<path d="M409 416 H433" fill="none" stroke="#9097a1" stroke-width="2"/>
+<polygon points="433.0,416.0 422.0,421.0 422.0,411.0" fill="#9097a1"/>
+<text x="443" y="246" font-family="Helvetica" font-size="24" fill="#bc901f" font-weight="700" text-anchor="start">02</text>
+<rect x="443" y="280" width="335" height="270" rx="18" fill="white" stroke="#d8dce2" stroke-width="2"/>
+<text x="443" y="604" font-family="Helvetica" font-size="26" fill="#17191e" font-weight="700" text-anchor="start">Evidence-linked concepts</text>
+<text x="443" y="650" font-family="Helvetica" font-size="21" fill="#58616d" font-weight="400" text-anchor="start">Normalize vocabulary</text>
+<text x="443" y="684" font-family="Helvetica" font-size="21" fill="#58616d" font-weight="400" text-anchor="start">Preserve paper-level provenance</text>
+<path d="M788 416 H812" fill="none" stroke="#9097a1" stroke-width="2"/>
+<polygon points="812.0,416.0 801.0,421.0 801.0,411.0" fill="#9097a1"/>
+<text x="822" y="246" font-family="Helvetica" font-size="24" fill="#bc901f" font-weight="700" text-anchor="start">03</text>
+<rect x="822" y="280" width="335" height="270" rx="18" fill="#faf7ee" stroke="#d8dce2" stroke-width="2"/>
+<text x="822" y="604" font-family="Helvetica" font-size="26" fill="#17191e" font-weight="700" text-anchor="start">Domain ontologies</text>
+<text x="822" y="650" font-family="Helvetica" font-size="21" fill="#58616d" font-weight="400" text-anchor="start">Place, enrich and align</text>
+<text x="822" y="684" font-family="Helvetica" font-size="21" fill="#58616d" font-weight="400" text-anchor="start">Export formal and literature layers</text>
+<path d="M1167 416 H1191" fill="none" stroke="#9097a1" stroke-width="2"/>
+<polygon points="1191.0,416.0 1180.0,421.0 1180.0,411.0" fill="#9097a1"/>
+<text x="1201" y="246" font-family="Helvetica" font-size="24" fill="#bc901f" font-weight="700" text-anchor="start">04</text>
+<rect x="1201" y="280" width="335" height="270" rx="18" fill="white" stroke="#d8dce2" stroke-width="2"/>
+<text x="1201" y="604" font-family="Helvetica" font-size="26" fill="#17191e" font-weight="700" text-anchor="start">Connected knowledge</text>
+<text x="1201" y="650" font-family="Helvetica" font-size="21" fill="#58616d" font-weight="400" text-anchor="start">Map across domains</text>
+<text x="1201" y="684" font-family="Helvetica" font-size="21" fill="#58616d" font-weight="400" text-anchor="start">Explore shared concepts</text>
+<rect x="135" y="349" width="134" height="155" rx="5" fill="white" stroke="#b8bcc3" stroke-width="2"/>
+<rect x="150" y="336" width="134" height="155" rx="5" fill="white" stroke="#b8bcc3" stroke-width="2"/>
+<rect x="165" y="323" width="134" height="155" rx="5" fill="white" stroke="#b8bcc3" stroke-width="2"/>
+<path d="M181 366 H268" fill="none" stroke="#d8dce2" stroke-width="5"/>
+<path d="M181 390 H268" fill="none" stroke="#d8dce2" stroke-width="5"/>
+<path d="M181 414 H268" fill="none" stroke="#bc901f" stroke-width="5"/>
+<path d="M181 438 H268" fill="none" stroke="#d8dce2" stroke-width="5"/>
+<path d="M519.0 380.0 L609.0 344.0" fill="none" stroke="#b8bcc3" stroke-width="2"/>
+<path d="M609.0 344.0 L696.6 398.0" fill="none" stroke="#b8bcc3" stroke-width="2"/>
+<path d="M519.0 380.0 L573.0 466.4" fill="none" stroke="#b8bcc3" stroke-width="2"/>
+<path d="M609.0 344.0 L573.0 466.4" fill="none" stroke="#b8bcc3" stroke-width="2"/>
+<path d="M696.6 398.0 L677.4 479.6" fill="none" stroke="#b8bcc3" stroke-width="2"/>
+<path d="M573.0 466.4 L677.4 479.6" fill="none" stroke="#b8bcc3" stroke-width="2"/>
+<circle cx="519.0" cy="380.0" r="13.2" fill="#17191e"/>
+<circle cx="609.0" cy="344.0" r="13.2" fill="#bc901f"/>
+<circle cx="696.6" cy="398.0" r="13.2" fill="#17191e"/>
+<circle cx="573.0" cy="466.4" r="13.2" fill="#bc901f"/>
+<circle cx="677.4" cy="479.6" r="13.2" fill="#17191e"/>
+<rect x="530" y="490" width="161" height="34" rx="7" fill="#17191e" stroke="#17191e" stroke-width="2"/>
+<text x="610" y="514" font-family="Helvetica" font-size="15" fill="white" font-weight="700" text-anchor="middle">SOURCE QUOTE</text>
+<circle cx="989" cy="330" r="13" fill="#bc901f"/>
+<path d="M989 345 V390 M904 390 H1074 M904 390 V433 M989 390 V433 M1074 390 V433" fill="none" stroke="#9097a1" stroke-width="2"/>
+<circle cx="904" cy="448" r="13" fill="#17191e"/>
+<path d="M904 463 V492" fill="none" stroke="#9097a1" stroke-width="2"/>
+<circle cx="904" cy="505" r="8" fill="#bc901f"/>
+<circle cx="989" cy="448" r="13" fill="#17191e"/>
+<path d="M989 463 V492" fill="none" stroke="#9097a1" stroke-width="2"/>
+<circle cx="989" cy="505" r="8" fill="#bc901f"/>
+<circle cx="1074" cy="448" r="13" fill="#17191e"/>
+<path d="M1074 463 V492" fill="none" stroke="#9097a1" stroke-width="2"/>
+<circle cx="1074" cy="505" r="8" fill="#bc901f"/>
+<path d="M1240.0 362.0 L1288.75 342.5" fill="none" stroke="#b8bcc3" stroke-width="2"/>
+<path d="M1288.75 342.5 L1336.2 371.75" fill="none" stroke="#b8bcc3" stroke-width="2"/>
+<path d="M1240.0 362.0 L1269.25 408.8" fill="none" stroke="#b8bcc3" stroke-width="2"/>
+<path d="M1288.75 342.5 L1269.25 408.8" fill="none" stroke="#b8bcc3" stroke-width="2"/>
+<path d="M1336.2 371.75 L1325.8 415.95" fill="none" stroke="#b8bcc3" stroke-width="2"/>
+<path d="M1269.25 408.8 L1325.8 415.95" fill="none" stroke="#b8bcc3" stroke-width="2"/>
+<circle cx="1240.0" cy="362.0" r="7.15" fill="#17191e"/>
+<circle cx="1288.75" cy="342.5" r="7.15" fill="#bc901f"/>
+<circle cx="1336.2" cy="371.75" r="7.15" fill="#17191e"/>
+<circle cx="1269.25" cy="408.8" r="7.15" fill="#bc901f"/>
+<circle cx="1325.8" cy="415.95" r="7.15" fill="#17191e"/>
+<path d="M1348.0 447.0 L1396.75 427.5" fill="none" stroke="#b8bcc3" stroke-width="2"/>
+<path d="M1396.75 427.5 L1444.2 456.75" fill="none" stroke="#b8bcc3" stroke-width="2"/>
+<path d="M1348.0 447.0 L1377.25 493.8" fill="none" stroke="#b8bcc3" stroke-width="2"/>
+<path d="M1396.75 427.5 L1377.25 493.8" fill="none" stroke="#b8bcc3" stroke-width="2"/>
+<path d="M1444.2 456.75 L1433.8 500.95" fill="none" stroke="#b8bcc3" stroke-width="2"/>
+<path d="M1377.25 493.8 L1433.8 500.95" fill="none" stroke="#b8bcc3" stroke-width="2"/>
+<circle cx="1348.0" cy="447.0" r="7.15" fill="#17191e"/>
+<circle cx="1396.75" cy="427.5" r="7.15" fill="#bc901f"/>
+<circle cx="1444.2" cy="456.75" r="7.15" fill="#17191e"/>
+<circle cx="1377.25" cy="493.8" r="7.15" fill="#bc901f"/>
+<circle cx="1433.8" cy="500.95" r="7.15" fill="#17191e"/>
+<path d="M1336 372 L1397 427" fill="none" stroke="#bc901f" stroke-width="4" stroke-dasharray="8 7"/>
+<path d="M64 812 H1536" fill="none" stroke="#d8dce2" stroke-width="2"/>
+<text x="64" y="851" font-family="Helvetica" font-size="20" fill="#58616d" font-weight="400" text-anchor="start">Conceptual overview. Generated knowledge retains review needs and source-evidence boundaries.</text>
+</g></svg>

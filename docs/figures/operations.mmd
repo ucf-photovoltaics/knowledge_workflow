@@ -1,0 +1,10 @@
+flowchart LR
+    N0["Select execution<br/>Single-domain CLI commands<br/>Local cumulative sweep<br/>Slurm sweep / model comparison"]
+    style N0 fill:#ffffff,stroke:#167d9a,stroke-width:2px,color:#14283f
+    N1["Persist progress<br/>Run IDs + immutable attempts<br/>Stage manifests + call ledgers<br/>Caches scoped by input/settings"]
+    style N1 fill:#ffffff,stroke:#6554a4,stroke-width:2px,color:#14283f
+    N2["Inspect outcomes<br/>Completed / partial / failed<br/>Missing tools: incomplete<br/>Findings retain review status"]
+    style N2 fill:#ffffff,stroke:#a66512,stroke-width:2px,color:#14283f
+    N3["Build reports<br/>Selected completed domain runs<br/>Eligible selected integrations<br/>CSV-backed plots + coverage"]
+    style N3 fill:#ffffff,stroke:#18765c,stroke-width:2px,color:#14283f
+    N0 --> N1 --> N2 --> N3

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">Make every research claim inspectable</title><desc id="desc">A conceptual literature claim is linked to a quote and paper, and to a canonical concept with a retained formal class where available. Connections are illustrative.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#9097a1"/></marker></defs>
+<rect width="1600" height="900" fill="white"/>
+<g font-family="Arial">
+<text x="64" y="49" font-family="Helvetica" font-size="18" fill="#bc901f" font-weight="700" text-anchor="start">UCF  /  KNOWLEDGE WORKFLOW</text>
+<text x="64" y="112" font-family="Helvetica" font-size="46" fill="#17191e" font-weight="700" text-anchor="start">Make every research claim inspectable</text>
+<text x="64" y="153" font-family="Helvetica" font-size="23" fill="#58616d" font-weight="400" text-anchor="start">Navigate from an assertion to its source and its conceptual context.</text>
+<path d="M64 184 H1536" stroke="#d8dce2"/>
+<rect x="566" y="352" width="468" height="187" rx="18" fill="#17191e" stroke="#17191e" stroke-width="2"/>
+<text x="800" y="402" font-family="Helvetica" font-size="19" fill="#e6c15e" font-weight="700" text-anchor="middle">LITERATURE CLAIM</text>
+<text x="800" y="452" font-family="Helvetica" font-size="32" fill="white" font-weight="700" text-anchor="middle">Assertion + conditions</text>
+<text x="800" y="496" font-family="Helvetica" font-size="23" fill="#e0e2e5" font-weight="400" text-anchor="middle">Source-scoped claim identity</text>
+<rect x="64" y="244" width="440" height="147" rx="18" fill="#faf7ee" stroke="#d8dce2" stroke-width="2"/>
+<text x="92" y="297" font-family="Helvetica" font-size="30" fill="#17191e" font-weight="700" text-anchor="start">Source quote</text>
+<text x="92" y="346" font-family="Helvetica" font-size="22" fill="#58616d" font-weight="400" text-anchor="start">Verbatim text + quote status</text>
+<rect x="64" y="566" width="440" height="147" rx="18" fill="#faf7ee" stroke="#d8dce2" stroke-width="2"/>
+<text x="92" y="619" font-family="Helvetica" font-size="30" fill="#17191e" font-weight="700" text-anchor="start">Scientific paper</text>
+<text x="92" y="668" font-family="Helvetica" font-size="22" fill="#58616d" font-weight="400" text-anchor="start">Paper identity + figure context</text>
+<rect x="1096" y="244" width="440" height="147" rx="18" fill="white" stroke="#d8dce2" stroke-width="2"/>
+<text x="1124" y="297" font-family="Helvetica" font-size="30" fill="#17191e" font-weight="700" text-anchor="start">Canonical concept</text>
+<text x="1124" y="346" font-family="Helvetica" font-size="22" fill="#58616d" font-weight="400" text-anchor="start">Original-to-canonical lineage</text>
+<rect x="1096" y="566" width="440" height="147" rx="18" fill="white" stroke="#d8dce2" stroke-width="2"/>
+<text x="1124" y="619" font-family="Helvetica" font-size="30" fill="#17191e" font-weight="700" text-anchor="start">Ontology class</text>
+<text x="1124" y="668" font-family="Helvetica" font-size="22" fill="#58616d" font-weight="400" text-anchor="start">Domain IRI, when retained</text>
+<path d="M566 414 H534 V318 H504" fill="none" stroke="#9097a1" stroke-width="2"/>
+<polygon points="504.0,318.0 515.0,313.0 515.0,323.0" fill="#9097a1"/>
+<path d="M284 391 V566" fill="none" stroke="#9097a1" stroke-width="2"/>
+<polygon points="284.0,566.0 279.0,555.0 289.0,555.0" fill="#9097a1"/>
+<path d="M1034 414 H1065 V318 H1096" fill="none" stroke="#9097a1" stroke-width="2"/>
+<polygon points="1096.0,318.0 1085.0,323.0 1085.0,313.0" fill="#9097a1"/>
+<path d="M1316 391 V566" fill="none" stroke="#9097a1" stroke-width="2"/>
+<polygon points="1316.0,566.0 1311.0,555.0 1321.0,555.0" fill="#9097a1"/>
+<text x="299" y="488" font-family="Helvetica" font-size="19" fill="#58616d" font-weight="400" text-anchor="start">comes from</text>
+<text x="1331" y="488" font-family="Helvetica" font-size="19" fill="#58616d" font-weight="400" text-anchor="start">placed as</text>
+<text x="800" y="649" font-family="Helvetica" font-size="29" fill="#17191e" font-weight="700" text-anchor="middle">Evidence trace and formal representation</text>
+<text x="800" y="690" font-family="Helvetica" font-size="24" fill="#58616d" font-weight="400" text-anchor="middle">Connected for inspection; distinct in what they assert.</text>
+<path d="M64 812 H1536" fill="none" stroke="#d8dce2" stroke-width="2"/>
+<text x="64" y="851" font-family="Helvetica" font-size="20" fill="#58616d" font-weight="400" text-anchor="start">Conceptual schema. Quote matching checks text presence; it does not establish scientific support.</text>
+</g></svg>

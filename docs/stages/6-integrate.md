@@ -6,6 +6,25 @@ Runs after the domain runs. Maps the domain ontologies of one run set to each ot
 python -m src.run integrate --collections tea reliability si-topcon [--runs ID ...] [--outputs DIR] [--run-id NAME]
 ```
 
+![High-level cross-domain integration architecture](../figures/presentation/cross-domain-integration.svg)
+
+[Slide-ready downloads and diagram scope](../figures/presentation/README.md#cross-domain-integration).
+
+## At a glance
+
+```mermaid
+flowchart LR
+    Input["Selected completed domain ontologies"] --> Process["Cross-domain candidate pairs"]
+    Process --> Checks["Mapping decisions and guarded bridges"]
+    Checks --> Output["Master + merged formal graphs"]
+    style Input fill:#e9f5f8,stroke:#167d9a,color:#14283f
+    style Process fill:#f0edf8,stroke:#6554a4,color:#14283f
+    style Checks fill:#fff4df,stroke:#a66512,color:#14283f
+    style Output fill:#eaf5ef,stroke:#18765c,color:#14283f
+```
+
+Source domains remain unchanged; literature layers are not automatically unioned. See the [workflow visual guide](../figures/README.md) for the wider context.
+
 ## Inputs
 
 One run per domain that completed `interop`. By default the newest such run per collection in `INTEGRATION["collections"]`, preferring the current workflow revision; a domain with no completed run is left out and noted; runs from different revisions are noted. Pass `--collections` to limit the set, `--runs` to name runs.

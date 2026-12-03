@@ -2,6 +2,21 @@
 
 Adds definitions, alternative labels, restrictions, disjointness and the external candidate terms for interop. Every external term comes from the ontology store ([docs/ontology-store.md](../ontology-store.md)) or the MDS-Onto portal grounding search; prompts carry no list of terms. Agent: `src/agents/enrichment.py`. Command: `python -m src.run enrich --run-id ID`.
 
+## At a glance
+
+```mermaid
+flowchart LR
+    Input["Placed classes + ontology store"] --> Process["Definitions and restrictions"]
+    Process --> Checks["Synonyms and external candidates"]
+    Checks --> Output["ontology/enriched.json"]
+    style Input fill:#e9f5f8,stroke:#167d9a,color:#14283f
+    style Process fill:#f0edf8,stroke:#6554a4,color:#14283f
+    style Checks fill:#fff4df,stroke:#a66512,color:#14283f
+    style Output fill:#eaf5ef,stroke:#18765c,color:#14283f
+```
+
+Definition source and status remain distinct from expert approval. See the [workflow visual guide](../figures/README.md) for the wider context.
+
 ## Steps
 
 1. **Mapping candidates.**

@@ -7,6 +7,26 @@ the pipeline. Cards use a stable reading order, left to right and then down; eac
 retained, added and omitted information, the provenance limitation and the responsible functions.
 Stage-file and implementation neighborhoods remain available in WebVOWL.
 
+![Presentation overview of an inspectable research claim](../figures/presentation/evidence-trace.svg)
+
+[Presentation downloads and interpretation](../figures/presentation/README.md#evidence-trace).
+
+![Identity and evidence lineage across the workflow](../figures/lineage.svg)
+
+```mermaid
+flowchart TD
+    Paper["Paper + original concept ID"] -->|Recorded concept_lineage.json| Canonical["Canonical concept ID"]
+    Paper -.->|Older runs: candidate reconstruction only| Candidate["Possible canonical identities"]
+    Canonical --> Placement["Placement and enrichment"]
+    Placement --> Formal["Formal class IRI, when retained"]
+    Canonical --> Claims["Literature layer: claims and evidence"]
+    Formal --> Integration["Selected formal domain integration"]
+    Claims --> Evidence["Dashboard evidence views"]
+    Integration --> Evidence
+```
+
+Dashed links denote uncertain reconstruction. Integration does not automatically union literature layers.
+
 ## Information flow is part of the ontology
 
 `data-flow.json` is the curated source. `scripts/data_journey.py:enrich_journey` embeds the complete

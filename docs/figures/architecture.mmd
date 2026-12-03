@@ -1,0 +1,10 @@
+flowchart LR
+    N0["Entry points<br/>CLI: python -m src.run<br/>Dashboard: start-dashboard.ps1<br/>Sweeps: local / Slurm scripts"]
+    style N0 fill:#ffffff,stroke:#167d9a,stroke-width:2px,color:#14283f
+    N1["Execution<br/>CLI: fixed stage orchestration<br/>Dashboard: supervised worker<br/>Agents use prompts + schemas"]
+    style N1 fill:#ffffff,stroke:#6554a4,stroke-width:2px,color:#14283f
+    N2["Shared capabilities<br/>Model calls + retrieval + store<br/>PDF parsing + evidence checks<br/>OWL export + quality assessment"]
+    style N2 fill:#ffffff,stroke:#a66512,stroke-width:2px,color:#14283f
+    N3["Saved products<br/>Run artifacts + manifests<br/>Formal RDF + literature RDF<br/>Reports, figures + review flags"]
+    style N3 fill:#ffffff,stroke:#18765c,stroke-width:2px,color:#14283f
+    N0 --> N1 --> N2 --> N3

@@ -2,6 +2,21 @@
 
 Commits external mappings, imports definitions and labels of matched terms, tags MDS-Onto facets, builds the OWL ontology and the literature layer, and validates them. Agent: `src/agents/interoperability.py`; export `tools/owl.py`, `tools/bottomup.py`. Command: `python -m src.run interop --run-id ID`. Needs the ontology store ([docs/ontology-store.md](../ontology-store.md)).
 
+## At a glance
+
+```mermaid
+flowchart LR
+    Input["Enriched classes + mapping candidates"] --> Process["Commit mappings and export"]
+    Process --> Checks["Structural and ontology quality checks"]
+    Checks --> Output["Formal OWL + separate literature RDF"]
+    style Input fill:#e9f5f8,stroke:#167d9a,color:#14283f
+    style Process fill:#f0edf8,stroke:#6554a4,color:#14283f
+    style Checks fill:#fff4df,stroke:#a66512,color:#14283f
+    style Output fill:#eaf5ef,stroke:#18765c,color:#14283f
+```
+
+Quality assessment retains incomplete and needs_review outcomes. See the [workflow visual guide](../figures/README.md) for the wider context.
+
 ## Steps
 
 1. **Mappings.** Local tier: a screening call keeps candidates about the same thing, a broader or narrower kind or a closely related thing (label-matched candidates are never screened out), then a relation call. Frontier: one call. The prompt carries only the default relations: equivalent, exact, close, broader, narrower, related (or none); candidates are numbered rows, propagated ones marked "via k hop(s)".

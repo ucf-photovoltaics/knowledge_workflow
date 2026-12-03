@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">Connect domains while preserving their identities</title><desc id="desc">Three illustrative source domain graphs link to a master mapping layer. Literature layers remain with their domains. Diagram connections are conceptual, not observed mapping results.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#9097a1"/></marker></defs>
+<rect width="1600" height="900" fill="white"/>
+<g font-family="Arial">
+<text x="64" y="49" font-family="Helvetica" font-size="18" fill="#bc901f" font-weight="700" text-anchor="start">UCF  /  KNOWLEDGE WORKFLOW</text>
+<text x="64" y="112" font-family="Helvetica" font-size="46" fill="#17191e" font-weight="700" text-anchor="start">Connect domains while preserving their identities</text>
+<text x="64" y="153" font-family="Helvetica" font-size="23" fill="#58616d" font-weight="400" text-anchor="start">A master mapping layer links selected formal ontologies.</text>
+<path d="M64 184 H1536" stroke="#d8dce2"/>
+<rect x="64" y="239" width="468" height="286" rx="18" fill="white" stroke="#d8dce2" stroke-width="2"/>
+<text x="90" y="280" font-family="Helvetica" font-size="27" fill="#17191e" font-weight="700" text-anchor="start">Techno-economic analysis</text>
+<path d="M209.0 348.0 L276.5 321.0" fill="none" stroke="#b8bcc3" stroke-width="2"/>
+<path d="M276.5 321.0 L342.20000000000005 361.5" fill="none" stroke="#b8bcc3" stroke-width="2"/>
+<path d="M209.0 348.0 L249.5 412.8" fill="none" stroke="#b8bcc3" stroke-width="2"/>
+<path d="M276.5 321.0 L249.5 412.8" fill="none" stroke="#b8bcc3" stroke-width="2"/>
+<path d="M342.20000000000005 361.5 L327.8 422.7" fill="none" stroke="#b8bcc3" stroke-width="2"/>
+<path d="M249.5 412.8 L327.8 422.7" fill="none" stroke="#b8bcc3" stroke-width="2"/>
+<circle cx="209.0" cy="348.0" r="9.9" fill="#17191e"/>
+<circle cx="276.5" cy="321.0" r="9.9" fill="#bc901f"/>
+<circle cx="342.20000000000005" cy="361.5" r="9.9" fill="#17191e"/>
+<circle cx="249.5" cy="412.8" r="9.9" fill="#bc901f"/>
+<circle cx="327.8" cy="422.7" r="9.9" fill="#17191e"/>
+<text x="90" y="491" font-family="Helvetica" font-size="22" fill="#58616d" font-weight="400" text-anchor="start">Formal domain ontology</text>
+<rect x="64" y="553" width="468" height="58" rx="10" fill="#faf7ee" stroke="#e7dab6" stroke-width="2"/>
+<text x="298" y="590" font-family="Helvetica" font-size="21" fill="#58616d" font-weight="400" text-anchor="middle">Separate literature + evidence layer</text>
+<rect x="566" y="239" width="468" height="286" rx="18" fill="white" stroke="#d8dce2" stroke-width="2"/>
+<text x="592" y="280" font-family="Helvetica" font-size="27" fill="#17191e" font-weight="700" text-anchor="start">Reliability</text>
+<path d="M711.0 348.0 L778.5 321.0" fill="none" stroke="#b8bcc3" stroke-width="2"/>
+<path d="M778.5 321.0 L844.2 361.5" fill="none" stroke="#b8bcc3" stroke-width="2"/>
+<path d="M711.0 348.0 L751.5 412.8" fill="none" stroke="#b8bcc3" stroke-width="2"/>
+<path d="M778.5 321.0 L751.5 412.8" fill="none" stroke="#b8bcc3" stroke-width="2"/>
+<path d="M844.2 361.5 L829.8 422.7" fill="none" stroke="#b8bcc3" stroke-width="2"/>
+<path d="M751.5 412.8 L829.8 422.7" fill="none" stroke="#b8bcc3" stroke-width="2"/>
+<circle cx="711.0" cy="348.0" r="9.9" fill="#17191e"/>
+<circle cx="778.5" cy="321.0" r="9.9" fill="#bc901f"/>
+<circle cx="844.2" cy="361.5" r="9.9" fill="#17191e"/>
+<circle cx="751.5" cy="412.8" r="9.9" fill="#bc901f"/>
+<circle cx="829.8" cy="422.7" r="9.9" fill="#17191e"/>
+<text x="592" y="491" font-family="Helvetica" font-size="22" fill="#58616d" font-weight="400" text-anchor="start">Formal domain ontology</text>
+<rect x="566" y="553" width="468" height="58" rx="10" fill="#faf7ee" stroke="#e7dab6" stroke-width="2"/>
+<text x="800" y="590" font-family="Helvetica" font-size="21" fill="#58616d" font-weight="400" text-anchor="middle">Separate literature + evidence layer</text>
+<rect x="1068" y="239" width="468" height="286" rx="18" fill="white" stroke="#d8dce2" stroke-width="2"/>
+<text x="1094" y="280" font-family="Helvetica" font-size="27" fill="#17191e" font-weight="700" text-anchor="start">Si-TOPCon</text>
+<path d="M1213.0 348.0 L1280.5 321.0" fill="none" stroke="#b8bcc3" stroke-width="2"/>
+<path d="M1280.5 321.0 L1346.2 361.5" fill="none" stroke="#b8bcc3" stroke-width="2"/>
+<path d="M1213.0 348.0 L1253.5 412.8" fill="none" stroke="#b8bcc3" stroke-width="2"/>
+<path d="M1280.5 321.0 L1253.5 412.8" fill="none" stroke="#b8bcc3" stroke-width="2"/>
+<path d="M1346.2 361.5 L1331.8 422.7" fill="none" stroke="#b8bcc3" stroke-width="2"/>
+<path d="M1253.5 412.8 L1331.8 422.7" fill="none" stroke="#b8bcc3" stroke-width="2"/>
+<circle cx="1213.0" cy="348.0" r="9.9" fill="#17191e"/>
+<circle cx="1280.5" cy="321.0" r="9.9" fill="#bc901f"/>
+<circle cx="1346.2" cy="361.5" r="9.9" fill="#17191e"/>
+<circle cx="1253.5" cy="412.8" r="9.9" fill="#bc901f"/>
+<circle cx="1331.8" cy="422.7" r="9.9" fill="#17191e"/>
+<text x="1094" y="491" font-family="Helvetica" font-size="22" fill="#58616d" font-weight="400" text-anchor="start">Formal domain ontology</text>
+<rect x="1068" y="553" width="468" height="58" rx="10" fill="#faf7ee" stroke="#e7dab6" stroke-width="2"/>
+<text x="1302" y="590" font-family="Helvetica" font-size="21" fill="#58616d" font-weight="400" text-anchor="middle">Separate literature + evidence layer</text>
+<rect x="390" y="690" width="820" height="89" rx="18" fill="#17191e" stroke="#17191e" stroke-width="2"/>
+<text x="800" y="728" font-family="Helvetica" font-size="26" fill="#e6c15e" font-weight="700" text-anchor="middle">MASTER MAPPING LAYER</text>
+<text x="800" y="761" font-family="Helvetica" font-size="22" fill="white" font-weight="400" text-anchor="middle">Cross-domain mappings + bridge concept sets</text>
+<path d="M298 525 V539 H548 V654 H456 V690" fill="none" stroke="#9097a1" stroke-width="2"/>
+<polygon points="456.0,690.0 451.0,679.0 461.0,679.0" fill="#9097a1"/>
+<path d="M800 525 V539 H1048 V678 H800 V690" fill="none" stroke="#9097a1" stroke-width="2"/>
+<polygon points="800.0,690.0 795.0,679.0 805.0,679.0" fill="#9097a1"/>
+<path d="M1302 525 V539 H1558 V654 H1144 V690" fill="none" stroke="#9097a1" stroke-width="2"/>
+<polygon points="1144.0,690.0 1139.0,679.0 1149.0,679.0" fill="#9097a1"/>
+<path d="M64 812 H1536" fill="none" stroke="#d8dce2" stroke-width="2"/>
+<text x="64" y="851" font-family="Helvetica" font-size="20" fill="#58616d" font-weight="400" text-anchor="start">Illustrative domains and links. Integration preserves source ontologies and does not union literature layers.</text>
+</g></svg>

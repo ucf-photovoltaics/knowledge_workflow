@@ -2,6 +2,12 @@
 
 Author: Brent Thompson <brent.thompson@ucf.edu>
 
+![UCF Knowledge Workflow overview](figures/workflow.svg)
+
+[Visual guide](figures/README.md) collects reusable figures and editable Mermaid sources.
+
+[Presentation figure gallery](figures/presentation/README.md): high-level architecture, research story, domain integration and evidence trace.
+
 ## Start here
 
 The main dashboard's **Documentation** header button opens a searchable library of these guides,

@@ -2,6 +2,21 @@
 
 Turns each selected paper into a per-paper record of concepts, relations, causal claims, measurements and figure links, each relation, claim and measurement with a verbatim quote. Ingestion and PDF parsing run inside this stage. Agent: `src/agents/extraction.py`. Command: `python -m src.run extract --collection NAME [--limit N]` (or `all`).
 
+## At a glance
+
+```mermaid
+flowchart LR
+    Input["Zotero collection"] --> Process["Rank and acquire PDFs"]
+    Process --> Checks["Parse and extract with quotes"]
+    Checks --> Output["papers/*.json"]
+    style Input fill:#e9f5f8,stroke:#167d9a,color:#14283f
+    style Process fill:#f0edf8,stroke:#6554a4,color:#14283f
+    style Checks fill:#fff4df,stroke:#a66512,color:#14283f
+    style Output fill:#eaf5ef,stroke:#18765c,color:#14283f
+```
+
+Quote overlap checks text presence; scientific support still needs review. See the [workflow visual guide](../figures/README.md) for the wider context.
+
 ## Inputs
 
 - A named collection in `COLLECTIONS` (`src/config.py`): Zotero group library id and collection key.

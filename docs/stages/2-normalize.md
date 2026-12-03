@@ -2,6 +2,21 @@
 
 Joins the per-paper records into one corpus vocabulary without rewriting them. Agent: `src/agents/normalization.py`. Command: `python -m src.run normalize --run-id ID`.
 
+## At a glance
+
+```mermaid
+flowchart LR
+    Input["Per-paper records"] --> Process["Lexical groups and reviewed merges"]
+    Process --> Checks["Canonical IDs and scoped lineage"]
+    Checks --> Output["normalized/*.json"]
+    style Input fill:#e9f5f8,stroke:#167d9a,color:#14283f
+    style Process fill:#f0edf8,stroke:#6554a4,color:#14283f
+    style Checks fill:#fff4df,stroke:#a66512,color:#14283f
+    style Output fill:#eaf5ef,stroke:#18765c,color:#14283f
+```
+
+Original paper records remain available; contradictions stay explicit. See the [workflow visual guide](../figures/README.md) for the wider context.
+
 ## Steps
 
 1. **Clean** model output shapes (lists or dicts where a string belongs) and normalise predicate names to snake case.

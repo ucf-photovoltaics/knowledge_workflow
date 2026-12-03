@@ -2,6 +2,10 @@
 
 Builds complete OWL 2, BFO/CCO-aligned domain ontologies from curated scientific literature (photovoltaics by default) and connects them. For each Zotero collection the pipeline extracts concepts and claims from every paper with verbatim evidence, joins them into a corpus vocabulary, places them under BFO/CCO, enriches and maps them, and exports an OWL ontology plus a literature layer that keeps every claim with its source. A final stage maps the domain ontologies of one run set to each other in a master ontology. The output is a finished ontology mapped to the most common concepts across the corpus, with the data matched behind them, which the domain expert explores visually in the dashboard.
 
+![UCF Knowledge Workflow: from papers to connected knowledge](docs/figures/presentation/research-story.svg)
+
+[Presentation figures](docs/figures/presentation/README.md) · [Visual guide and editable diagrams](docs/figures/README.md) · [Architecture](docs/architecture.md) · [Evidence journey](docs/codebase/data-journey.md)
+
 ## KWEAVE paper (Semantic Web Journal)
 
 KWEAVE is this pipeline plus embeddings, automation and visual exploration, as described in the SWJ paper. The paper's
@@ -55,16 +59,25 @@ can emit bound CLI/dashboard plans and inspect saved runs without executing pipe
 recorded completion, available artifacts and scientific review requirements.
 
 ```mermaid
-flowchart TD
-    A["1. extract: select papers, parse PDFs, extract concepts, relations, causal claims, values with quotes"]
-    B["2. normalize: corpus vocabulary, reviewed merges, contradictions, importance"]
-    S[("ontology store: BFO, CCO, RO, QUDT, PMDCO, IOF, MDS-Onto (Oxigraph + label and embedding index)")]
-    C["3. ontology: CCO/BFO placement from store candidates, same-name MDS-Onto/PMDCO classes, paper is-a priority, domain-scoped IRIs"]
-    D["4. enrich: definitions with status, restrictions from store properties, disjointness, mapping candidates (store + MDS-Onto portal + MatPortal)"]
-    E["5. interop: mappings, imported definitions and labels, MDS facets, OWL + literature layer export, validation"]
-    F["6. integrate (after all domains): cross-domain mappings in a master ontology"]
-    A --> B --> C --> D --> E --> F
-    S -.-> C & D & E
+flowchart LR
+    Papers["1 Extract<br/>papers + source quotes"] --> Canonical["2 Normalize<br/>vocabulary + lineage"]
+    Canonical --> Place["3 Ontology<br/>BFO / CCO placement"]
+    Place --> Enrich["4 Enrich<br/>definitions + candidates"]
+    Enrich --> Export["5 Interop<br/>mappings + export"]
+    Store[("Prepared ontology store")] -.-> Place
+    Store -.-> Enrich
+    Store -.-> Export
+    Export --> Formal["Formal domain OWL"]
+    Export --> Literature["Literature RDF<br/>claims + evidence"]
+    Formal --> Master["6 Integrate<br/>selected formal domains"]
+    Export --> Reports["Reports + figures"]
+    Master --> Reports
+    classDef input fill:#e9f5f8,stroke:#167d9a,color:#14283f
+    classDef transform fill:#f0edf8,stroke:#6554a4,color:#14283f
+    classDef output fill:#eaf5ef,stroke:#18765c,color:#14283f
+    class Papers,Store input
+    class Canonical,Place,Enrich,Export transform
+    class Formal,Literature,Master,Reports output
 ```
 
 | Stage | Command | Agent | Main outputs | Details |

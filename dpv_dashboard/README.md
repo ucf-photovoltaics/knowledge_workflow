@@ -2,6 +2,10 @@
 
 A standalone local Shiny app with modular Home, Zotero/domain configuration, and nine pipeline pages. All implementation is in new files. Nothing imports dashboard code from neurosymbolic or changes existing pipeline source.
 
+![Researcher navigation in UCF Knowledge Workflow](../docs/figures/dashboard.svg)
+
+[Architecture](../docs/architecture.md) · [Evidence lineage](../docs/codebase/data-journey.md) · [Visual guide](../docs/figures/README.md)
+
 ## Start
 
 From the repository root in PowerShell:
